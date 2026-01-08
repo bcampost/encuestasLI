@@ -1,0 +1,106 @@
+.ui-backdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 18px;
+}
+
+.ui-dialog{
+  width: min(520px, 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(10, 14, 22, .92);
+  box-shadow: 0 18px 60px rgba(0,0,0,.55);
+  overflow: hidden;
+}
+
+.ui-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.ui-title{
+  font-weight: 900;
+  letter-spacing: .2px;
+  color: rgba(255,255,255,.92);
+}
+
+.ui-x{
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,.70);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+.ui-x:hover{
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.95);
+}
+
+.ui-body{
+  padding: 16px;
+}
+
+.ui-message{
+  color: rgba(255,255,255,.82);
+  line-height: 1.35;
+  white-space: pre-wrap;
+}
+
+.ui-actions{
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 14px 16px 16px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.ui-btn{
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.92);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .06s ease, background .15s ease, border-color .15s ease;
+}
+.ui-btn:active{
+  transform: translateY(1px);
+}
+.ui-btn:hover{
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.18);
+}
+
+.ui-btnPrimary{
+  background: rgba(64, 124, 255, .20);
+  border-color: rgba(64, 124, 255, .35);
+}
+.ui-btnPrimary:hover{
+  background: rgba(64, 124, 255, .28);
+  border-color: rgba(64, 124, 255, .48);
+}
+
+.ui-btnDanger{
+  background: rgba(239, 68, 68, .18);
+  border-color: rgba(239, 68, 68, .35);
+}
+.ui-btnDanger:hover{
+  background: rgba(239, 68, 68, .26);
+  border-color: rgba(239, 68, 68, .48);
+}
+
+.ui-btnGhost{
+  background: transparent;
+}

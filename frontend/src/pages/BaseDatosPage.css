@@ -1,0 +1,229 @@
+.bd-topRight {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.bd-managerBox .bd-label {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-bottom: 6px;
+}
+
+.bd-select {
+  min-width: 260px;
+}
+
+.bd-tabs {
+  align-self: flex-end;
+}
+
+/* Card */
+.bd-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+  padding: 14px;
+}
+
+.bd-cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 6px 14px;
+}
+
+.bd-cardTitle {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.bd-cardSub {
+  font-size: 12px;
+  opacity: 0.75;
+  margin-top: 4px;
+}
+
+.bd-cardActions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Table */
+.bd-table {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 8px;
+}
+
+.bd-tr {
+  display: grid;
+  grid-template-columns: 1.9fr 0.6fr 0.6fr 0.7fr 0.6fr 1.1fr;
+  gap: 10px;
+  padding: 12px 8px;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.bd-th {
+  font-size: 12px;
+  opacity: 0.8;
+  font-weight: 700;
+  padding-top: 14px;
+  padding-bottom: 10px;
+}
+
+.bd-actionsCol {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.bd-strong {
+  font-weight: 700;
+}
+
+.bd-empty {
+  padding: 16px 10px;
+  opacity: 0.75;
+  font-size: 13px;
+}
+
+/* Pills */
+.bd-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.bd-pill.is-ok {
+  border-color: rgba(80, 200, 120, 0.35);
+}
+
+.bd-pill.is-bad {
+  border-color: rgba(255, 120, 120, 0.35);
+}
+
+/* Equipo */
+.bd-teamGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 6px;
+}
+
+.bd-kv {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 12px;
+}
+
+.bd-k {
+  font-size: 12px;
+  opacity: 0.75;
+  margin-bottom: 6px;
+}
+
+.bd-v {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* Modales */
+.bd-modalWide {
+  width: min(980px, 96vw);
+}
+
+.bd-modalTopActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.bd-tableInModal {
+  margin-top: 0;
+}
+
+.bd-formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bd-span2 {
+  grid-column: span 2;
+}
+
+.bd-check {
+  grid-column: span 2;
+}
+
+.bd-checkRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.bd-modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Historial */
+.bd-historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bd-historyRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.bd-historyLabel {
+  font-weight: 800;
+}
+
+.bd-historyDate {
+  opacity: 0.85;
+}
+
+/* Responsive */
+@media (max-width: 920px) {
+  .bd-tr {
+    grid-template-columns: 1.4fr 0.6fr 0.6fr 0.7fr 0.6fr 1.1fr;
+  }
+}
+@media (max-width: 720px) {
+  .bd-teamGrid {
+    grid-template-columns: 1fr;
+  }
+  .bd-formGrid {
+    grid-template-columns: 1fr;
+  }
+  .bd-span2,
+  .bd-check {
+    grid-column: auto;
+  }
+}

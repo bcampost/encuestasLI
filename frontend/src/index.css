@@ -1,0 +1,40 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ✅ clave: el fondo nunca debe “cambiar” al final */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #070b12 !important;
+}
+
+#root {
+  min-height: 100vh;
+  background: #070b12 !important;
+}
+
+/* ✅ tu layout (por si pro.css mete fondo claro) */
+.pp-root,
+.pp-main,
+.pp-content,
+main {
+  min-height: 100vh;
+  background: #070b12 !important;
+}
+
+/* opcional: evita scroll horizontal raro */
+body {
+  overflow-x: hidden;
+}

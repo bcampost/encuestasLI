@@ -1,0 +1,350 @@
+/* ====== Base reset para que todo se vea "pro" ====== */
+:root{
+  --bg0:#070b12;
+  --bg1:rgba(15,23,42,0.55);
+  --card:rgba(15,23,42,0.60);
+  --line:rgba(255,255,255,0.10);
+  --line2:rgba(255,255,255,0.08);
+  --text:#ffffff;
+  --muted:rgba(255,255,255,0.72);
+  --muted2:rgba(255,255,255,0.60);
+  --primary:rgba(99,102,241,0.20);
+  --primaryLine:rgba(99,102,241,0.35);
+  --danger:rgba(239,68,68,0.18);
+  --dangerLine:rgba(239,68,68,0.35);
+  --glass:rgba(255,255,255,0.03);
+  --glass2:rgba(255,255,255,0.04);
+}
+
+*{ box-sizing: border-box; }
+
+/* ✅ Full screen FIX (Vite template suele limitar el #root) */
+html, body, #root { height: 100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue";
+  color: var(--text);
+}
+
+#root{
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ====== Layout ====== */
+.pp-root{
+  min-height: 100vh;
+  height: 100%;
+  display:flex;
+  color: var(--text);
+  background:
+    radial-gradient(1000px 500px at 15% 5%, rgba(99,102,241,0.22), transparent 60%),
+    radial-gradient(900px 500px at 80% 10%, rgba(16,185,129,0.14), transparent 55%),
+    var(--bg0);
+}
+
+.pp-main{
+  flex:1;
+  padding: 22px;
+  min-width: 0; /* evita overflow raro en flex */
+}
+
+/* ====== Sidebar ====== */
+.pp-sidebar{
+  width: 280px;
+  background: linear-gradient(180deg, #0b1220 0%, #070b12 100%);
+  border-right: 1px solid var(--line2);
+  padding: 18px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.pp-brand{ display:flex; gap: 12px; align-items:center; margin-bottom: 18px; }
+.pp-brandIcon{
+  width: 38px; height: 38px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.08);
+  display:grid; place-items:center;
+  font-weight: 900;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+.pp-brandTitle{ font-weight: 900; letter-spacing: -0.2px; }
+.pp-brandSub{ font-size: 12px; opacity: 0.7; }
+
+.pp-nav{ display:grid; gap: 8px; }
+.pp-navSpacer{ height: 10px; }
+
+.pp-navItem{
+  text-align:left;
+  border: 1px solid var(--line2);
+  background: rgba(255,255,255,0.02);
+  padding: 12px 12px;
+  border-radius: 14px;
+  color: var(--text);
+  cursor:pointer;
+  transition: transform .08s ease, background .12s ease, border-color .12s ease;
+}
+.pp-navItem:hover{ background: rgba(255,255,255,0.04); transform: translateY(-1px); }
+.pp-navItem.is-active{
+  background: rgba(99,102,241,0.16);
+  border-color: rgba(99,102,241,0.25);
+}
+
+.pp-sidebarHint{ margin-top: 16px; font-size: 12px; opacity: 0.65; }
+
+/* ====== Header ====== */
+.pp-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.pp-title{
+  font-size: 30px;
+  font-weight: 950;
+  letter-spacing: -0.6px;
+}
+.pp-subtitle{ opacity: 0.78; margin-top: 6px; }
+
+.pp-badges{ display:flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+/* ====== Toolbar ====== */
+.pp-toolbar{
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.03);
+  border-radius: 18px;
+  padding: 14px;
+  display:flex;
+  gap: 12px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  backdrop-filter: blur(8px);
+}
+
+.pp-toolbarLeft{ display:flex; gap: 10px; align-items:center; flex-wrap: wrap; }
+.pp-toolbarRight{ opacity: 0.72; font-size: 13px; }
+
+/* ====== Inputs (PRO) ====== */
+.pp-input, .pp-select, .pp-textarea{
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  padding: 11px 12px;
+  outline: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+.pp-input{
+  width: 340px;
+  max-width: 100%;
+}
+
+.pp-input:focus, .pp-select:focus, .pp-textarea:focus{
+  border-color: rgba(99,102,241,0.38);
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.14), 0 10px 30px rgba(0,0,0,0.18);
+}
+
+.pp-textarea{ min-height: 96px; resize: vertical; width:100%; }
+
+/* Select oscuro (evita texto negro en opciones) */
+.pp-select{ width:100%; }
+.pp-select option{
+  background: #0b1220;
+  color: #fff;
+}
+
+/* ====== Buttons ====== */
+.pp-btn{
+  border-radius: 14px;
+  font-weight: 900;
+  cursor:pointer;
+  padding: 11px 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  color: #fff;
+  transition: transform .08s ease, background .12s ease, border-color .12s ease;
+}
+.pp-btn:hover{ transform: translateY(-1px); }
+.pp-btn:active{ transform: translateY(0px); }
+
+.pp-btnPrimary{
+  border: 1px solid var(--primaryLine);
+  background: var(--primary);
+}
+.pp-btnGhost{ border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); }
+.pp-btnDanger{
+  border: 1px solid var(--dangerLine);
+  background: var(--danger);
+  padding: 9px 10px;
+}
+
+/* ====== Badges ====== */
+.pp-badge{
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+  opacity: 0.95;
+}
+
+/* ====== Tabs ====== */
+.pp-tabs{
+  display:flex;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  border-radius: 999px;
+  padding: 6px;
+  width: fit-content;
+}
+.pp-tab{
+  border: 1px solid rgba(255,255,255,0.12);
+  background: transparent;
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 12px;
+  cursor:pointer;
+  font-weight: 900;
+  font-size: 13px;
+}
+.pp-tab.is-active{ background: rgba(255,255,255,0.12); }
+
+/* ====== Cards / list ====== */
+.pp-list{ display:grid; gap: 12px; }
+
+.pp-card{
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 14px;
+  display:grid;
+  gap: 10px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.25);
+}
+
+.pp-cardTop{
+  display:flex;
+  justify-content:space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pp-cardTitle{ font-size: 16px; font-weight: 950; letter-spacing: -0.2px; }
+.pp-cardMeta{ display:flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.pp-cardActions{ display:flex; gap: 8px; align-items:center; flex-wrap: wrap; }
+
+/* ====== Preview ====== */
+.pp-previewBox{
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.03);
+  padding: 12px;
+}
+.pp-previewTitle{ font-size: 12px; opacity: 0.75; margin-bottom: 10px; }
+
+.pp-previewGrid{ display:flex; gap: 6px; flex-wrap: wrap; }
+.pp-previewChip{
+  width: 34px; height: 34px;
+  border-radius: 12px;
+  display:grid; place-items:center;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  font-weight: 950;
+}
+
+.pp-previewHint{ font-size: 12px; opacity: 0.72; margin-bottom: 6px; }
+.pp-previewTextSkeleton{
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.03);
+  padding: 12px;
+}
+.pp-skel{ height: 10px; border-radius: 6px; background: rgba(255,255,255,0.08); margin-top: 8px; }
+.pp-skel:first-child{ margin-top:0; }
+.pp-skel.w70{ width:70%; }
+.pp-skel.w55{ width:55%; background: rgba(255,255,255,0.06); }
+.pp-skel.w62{ width:62%; background: rgba(255,255,255,0.05); }
+
+/* Empty */
+.pp-empty{
+  border-radius: 18px;
+  border: 1px dashed rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.02);
+  padding: 22px;
+  opacity: 0.85;
+}
+
+/* ====== Modal ====== */
+.pp-modalOverlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.60);
+  display:grid;
+  place-items:center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.pp-modal{
+  width: min(760px, 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(15,23,42,0.92);
+  box-shadow: 0 25px 80px rgba(0,0,0,0.55);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.pp-modalHeader{
+  padding: 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.pp-modalBody{ padding: 16px; }
+
+.pp-modalForm{ display:grid; gap: 14px; }
+
+.pp-grid2{
+  display:grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 860px){
+  .pp-grid2{ grid-template-columns: 1fr; }
+}
+
+/* Fields */
+.pp-field{ display:grid; gap: 6px; }
+.pp-fieldLabel{ font-size: 13px; opacity: 0.92; }
+.pp-fieldHint{ font-size: 12px; opacity: 0.65; }
+
+/* Checkbox */
+.pp-check{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  cursor:pointer;
+  font-size: 13px;
+  opacity: 0.92;
+}
+
+/* Modal actions */
+.pp-modalActions{
+  display:flex;
+  justify-content:flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
